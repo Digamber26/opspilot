@@ -46,6 +46,23 @@ public class EmployeeController {
         return ResponseEntity.ok(
                 employeeService.getEmployeeById(id));
     }
+    // SEARCH EMPLOYEE BY NAME
+@GetMapping("/search")
+public ResponseEntity<List<Employee>> searchByName(
+        @RequestParam String name) {
+
+    return ResponseEntity.ok(
+            employeeService.searchByName(name));
+}
+
+// SEARCH EMPLOYEE BY DEPARTMENT
+@GetMapping("/department")
+public ResponseEntity<List<Employee>> searchByDepartment(
+        @RequestParam String department) {
+
+    return ResponseEntity.ok(
+            employeeService.searchByDepartment(department));
+}
 
     // UPDATE EMPLOYEE
     @PutMapping("/{id}")

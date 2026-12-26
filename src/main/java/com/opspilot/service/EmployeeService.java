@@ -50,4 +50,11 @@ public class EmployeeService {
     public void deleteEmployee(Long id) {
         employeeRepository.deleteById(id);
     }
+    public List<Employee> searchByName(String name) {
+    return employeeRepository.findByNameContainingIgnoreCase(name);
+}
+
+public List<Employee> searchByDepartment(String department) {
+    return employeeRepository.findByDepartmentIgnoreCase(department);
+}
 }

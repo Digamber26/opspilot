@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.opspilot.entity.Employee;
 import com.opspilot.service.EmployeeService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/employees")
@@ -23,7 +24,7 @@ public class EmployeeController {
     // CREATE EMPLOYEE
     @PostMapping
     public ResponseEntity<Employee> createEmployee(
-            @RequestBody Employee employee) {
+            @Valid @RequestBody Employee employee) {
 
         return ResponseEntity.ok(
                 employeeService.saveEmployee(employee));
@@ -50,7 +51,7 @@ public class EmployeeController {
     @PutMapping("/{id}")
     public ResponseEntity<Employee> updateEmployee(
             @PathVariable Long id,
-            @RequestBody Employee employee) {
+            @Valid @RequestBody Employee employee) {
 
         return ResponseEntity.ok(
                 employeeService.updateEmployee(id, employee));

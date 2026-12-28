@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import com.opspilot.entity.Employee;
 import com.opspilot.service.EmployeeService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 
 @RestController
 @RequestMapping("/api/employees")
@@ -84,4 +85,23 @@ public ResponseEntity<List<Employee>> searchByDepartment(
         return ResponseEntity.ok(
                 "Employee deleted successfully");
     }
+    // PAGINATION
+@GetMapping("/page")
+public ResponseEntity<Page<Employee>> getEmployeesWithPagination(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "5") int size) {
+
+    return ResponseEntity.ok(
+            employeeService.getEmployeesWithPagination(page, size));
+}
+
+// SORTING
+@GetMapping("/sort")
+public ResponseEntity<List<Employee>> getEmployeesWithSorting(
+        @RequestParam(defaultValue = "name") String sortBy,
+        @RequestParam(defaultValue = "asc") String direction) {
+
+    return ResponseEntity.ok(
+            employeeService.getEmployeesWithSorting(sortBy, direction));
+}
 }

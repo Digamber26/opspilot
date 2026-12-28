@@ -7,6 +7,10 @@ import org.springframework.stereotype.Service;
 
 import com.opspilot.entity.Employee;
 import com.opspilot.repository.EmployeeRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 @Service
 public class EmployeeService {
@@ -56,5 +60,27 @@ public class EmployeeService {
 
 public List<Employee> searchByDepartment(String department) {
     return employeeRepository.findByDepartmentIgnoreCase(department);
+}
+// PAGINATION
+public Page<Employee> getEmployeesWithPagination(
+        int page, int size) {
+
+    Pageable pageable = PageRequest.of(page, size);
+
+    return employeeRepository.findAll(pageable);
+}
+// SORTING
+public List<Employee> getEmployeesWithSorting(
+        String sortBy, String direction) {
+
+    Sort sort;
+
+    if (direction.equalsIgnoreCase("desc")) {
+        sort = Sort.by(sortBy).descending();
+    } else {
+        sort = Sort.by(sortBy).ascending();
+    }
+
+    return employeeRepository.findAll(sort);
 }
 }
